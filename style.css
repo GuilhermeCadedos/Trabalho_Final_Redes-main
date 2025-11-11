@@ -1,0 +1,785 @@
+:root {
+    --azul-principal: #007bff;
+    --azul-claro: #cce5ff;
+    --azul-escuro: #0056b3;
+    --cinza-claro: #f8f9fa;
+    --cinza-escuro: #343a40;
+    --branco: #ffffff;
+    --azul-header-1: #2795F5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--cinza-claro);
+    color: var(--cinza-escuro);
+    line-height: 1.6;
+}
+
+/* ======================================= */
+/* HEADER E NAVEGAÇÃO */
+/* ======================================= */
+
+header {
+    background: linear-gradient(135deg, var(--azul-header-1), var(--azul-principal));
+    color: var(--branco);
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.logo {
+    display: flex;
+    width: 80px;
+    height: 80px;
+    justify-content: center;
+    align-items: center;
+    margin-right: 2.5rem;
+}
+
+.logo img {
+    width: 8rem;
+}
+
+#textos-logo {
+    text-shadow: 3px 3px 4px rgba(46, 46, 47, 0.6);
+}
+
+#textos-logo h1 {
+    font-family: "Poppins", sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+#textos-logo p {
+    font-family: "Poppins", sans-serif;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+nav {
+    background-color: var(--branco);
+    box-shadow: 0 4px 7px rgba(41, 40, 40, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.nav-links {
+    display: flex;
+    transition: all 0.3s ease;
+}
+
+.nav-link {
+    padding: 1rem 1.5rem;
+    text-decoration: none;
+    color: var(--cinza-escuro);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: block;
+}
+
+.nav-link:hover {
+    background-color: var(--azul-claro);
+    color: var(--azul-escuro);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--azul-escuro);
+    margin: 3px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* ======================================= */
+/* ESTILOS GERAIS DE SEÇÃO E CARTÕES */
+/* ======================================= */
+
+section {
+    padding: 3rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--azul-escuro);
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 160px;
+    height: 3px;
+    background-color: var(--azul-principal);
+    margin: 0.5rem auto;
+}
+
+.card {
+    background-color: var(--branco);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Estatísticas */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--azul-principal);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    color: var(--cinza-escuro);
+}
+
+/* Gráfico */
+.chart-container {
+    height: 500px;
+    margin-bottom: 2rem;
+}
+
+/* Insight Box */
+.insight-box {
+    background-color: var(--azul-claro);
+    border-left: 4px solid var(--azul-principal);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.insight-title {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: var(--azul-escuro);
+}
+
+/* ======================================= */
+/* ESTILOS DE CARTÕES INFO (Prevenção) */
+/* ======================================= */
+
+.info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 1.5rem;
+    background-color: var(--branco);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid var(--azul-principal);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.info-icon {
+    flex-shrink: 0;
+    font-size: 1.8rem;
+    margin-right: 1.5rem;
+    color: var(--azul-escuro);
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--azul-claro);
+    border-radius: 50%;
+    font-style: normal;
+}
+
+.info-item h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: var(--azul-escuro);
+}
+
+/* ======================================= */
+/* ESTILOS DE DIAGNÓSTICO E TRATAMENTO (Novo) */
+/* ======================================= */
+
+/* Estilo do Processo em Etapas */
+.step-process {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.process-item {
+    flex: 1 1 calc(33% - 1.5rem);
+    /* Três itens por linha em telas grandes */
+    min-width: 250px;
+    padding: 1rem;
+    border: 1px solid var(--azul-claro);
+    border-radius: 8px;
+    background-color: var(--cinza-claro);
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.process-item:hover {
+    background-color: var(--azul-claro);
+}
+
+.process-icon {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--azul-escuro);
+    margin-bottom: 0.5rem;
+}
+
+.process-text h4 {
+    color: var(--azul-principal);
+    margin-bottom: 0.3rem;
+}
+
+
+/* Estilo para as Opções de Tratamento */
+.treatment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.treatment-option {
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: var(--branco);
+    border-top: 5px solid var(--azul-principal);
+    transition: transform 0.3s ease;
+}
+
+.treatment-option:hover {
+    transform: translateY(-5px);
+}
+
+.option-icon {
+    font-size: 2rem;
+    color: var(--azul-escuro);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.treatment-option h4 {
+    color: var(--azul-escuro);
+    margin-bottom: 0.5rem;
+}
+
+
+/* Tabela de Dados */
+
+.table-container {
+    overflow-x: auto;
+}
+
+.table-title {
+    text-align: center;
+    margin: 2rem 0 1rem 0;
+    color: var(--azul-escuro);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;
+}
+
+.data-table th,
+.data-table td {
+    padding: 0.75rem;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.data-table th {
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    font-weight: bold;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: var(--cinza-claro);
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--azul-claro);
+}
+
+.data-table .total-row {
+    font-weight: bold;
+    background-color: var(--azul-principal) !important;
+    color: var(--branco);
+}
+
+.data-table .total-row td {
+    border-top: 2px solid var(--branco);
+    font-weight: bold;
+}
+
+/* ======================================= */
+/* RODAPÉ E LGPD */
+/* ======================================= */
+
+footer {
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-links {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.footer-link {
+    color: var(--azul-claro);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-link:hover {
+    color: var(--branco);
+    text-decoration: underline;
+}
+
+.copyright {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.lgpd-notice {
+    background-color: var(--azul-claro);
+    border: 2px solid var(--azul-principal);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 2rem 0;
+    font-size: 0.9rem;
+    text-align: left;
+    /* CORREÇÃO AQUI */
+}
+
+.lgpd-header {
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    display: block;
+    /* Mudei para block para centralizar melhor */
+    margin: 0 auto 1rem auto;
+    /* Centraliza o block */
+    width: fit-content;
+    font-weight: bold;
+}
+
+/* ======================================= */
+/* ESTILOS DO CARROSSEL (Informações Adicionais) */
+/* ======================================= */
+
+.carousel-container-wrapper {
+    position: relative;
+    margin-top: 2rem;
+    padding: 0 1rem;
+    /* Adiciona padding para que os botões fiquem nas laterais */
+}
+
+.carousel-container {
+    display: flex;
+    overflow-x: scroll;
+    /* Permite rolar horizontalmente */
+    scroll-snap-type: x mandatory;
+    /* Força o alinhamento em cada slide */
+    -webkit-overflow-scrolling: touch;
+    /* Melhora a rolagem no iOS */
+    scrollbar-width: none;
+    /* Esconde a scrollbar para Firefox */
+    scroll-behavior: smooth;
+    /* Rolagem suave via JS */
+    margin: 0 -1rem;
+    /* Corrige o padding do wrapper para que o slide comece na borda */
+    padding: 0 1rem 1rem 1rem;
+    /* Padding interno para a rolagem, e inferior para sombra */
+    box-sizing: content-box;
+}
+
+/* Esconder scrollbar para navegadores Webkit (Chrome, Safari) */
+.carousel-container::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-slide {
+    flex: 0 0 95%;
+    /* Ocupa 95% da largura do container em telas menores */
+    margin-right: 1rem;
+    scroll-snap-align: center;
+    /* Alinha o centro do slide ao centro do container ao invés de 'start' */
+    padding: 2rem;
+    /* Aumenta o padding interno do slide */
+    background-color: var(--branco);
+    /* Fundo branco */
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    /* Sombra mais destacada */
+    border-bottom: 5px solid var(--azul-principal);
+    /* Destaca a borda inferior */
+    min-height: 280px;
+    /* Aumenta um pouco a altura mínima */
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+}
+
+.carousel-slide:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+@media (min-width: 768px) {
+    .carousel-slide {
+        flex: 0 0 calc(50% - 1rem);
+        /* Dois slides por linha em telas maiores (ajustado a margem) */
+        margin-right: 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .carousel-slide {
+        flex: 0 0 calc(33.333% - 1.333rem);
+        /* Três slides por linha em telas maiores (ajustado a margem) */
+        margin-right: 2rem;
+    }
+
+    .carousel-container {
+        margin: 0;
+        padding: 0 0 1rem 0;
+    }
+
+    .carousel-container-wrapper {
+        padding: 0;
+    }
+}
+
+.slide-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    /* Aumenta o espaçamento */
+    color: var(--azul-escuro);
+    border-bottom: 1px dashed var(--azul-claro);
+    padding-bottom: 10px;
+}
+
+.slide-icon {
+    font-size: 2.5rem;
+    /* Ícone maior */
+    margin-right: 1.2rem;
+    /* Remove a cor de fundo do ícone para dar um ar mais limpo */
+}
+
+.slide-header h4 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.slide-content-list {
+    list-style: none;
+    padding-left: 0;
+    font-size: 1rem;
+}
+
+.slide-content-list li {
+    margin-bottom: 0.8rem;
+    /* Aumenta o espaçamento entre os itens */
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.slide-content-list li::before {
+    content: '\2713';
+    /* Trocando o bullet por um checkmark */
+    color: var(--azul-principal);
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+    position: absolute;
+    left: 0;
+}
+
+/* Botões de Navegação do Carrossel */
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--azul-escuro);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 1.8rem;
+    /* Botões maiores */
+    border-radius: 50%;
+    width: 50px;
+    /* Botões maiores */
+    height: 50px;
+    /* Botões maiores */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.carousel-nav:hover {
+    background-color: var(--azul-principal);
+    transform: translateY(-50%) scale(1.05);
+}
+
+.carousel-nav.prev {
+    left: 0;
+    /* Ajusta a posição para o padding do wrapper */
+}
+
+.carousel-nav.next {
+    right: 0;
+    /* Ajusta a posição para o padding do wrapper */
+}
+
+/* MEDIA QUERIES */
+
+@media (max-width: 992px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 61px;
+        left: 0;
+        background-color: var(--branco);
+        box-shadow: 0 4px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-link {
+        padding: 1rem 1rem;
+        border-bottom: 1px solid var(--cinza-claro);
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
+
+@media (max-width: 768px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .info-grid {
+        gap: 1rem;
+    }
+
+    .logo-container {
+        flex-direction: column;
+    }
+
+    .logo {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+
+    #textos-logo h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    /* Media Query para o novo layout de Diagnóstico */
+    .step-process {
+        flex-direction: column;
+    }
+
+    .process-item {
+        flex: 1 1 100%;
+        /* Um item por linha no mobile */
+        text-align: left;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .process-icon {
+        flex-shrink: 0;
+        margin-bottom: 0;
+        margin-top: 0.3rem;
+    }
+
+    /* Estilo para a Tabela no Mobile (quebra) */
+    .data-table {
+        border: none;
+        width: 100%;
+    }
+
+    .data-table thead {
+        display: none;
+        /* Esconde o cabeçalho tradicional no mobile */
+    }
+
+    .data-table,
+    .data-table tbody,
+    .data-table tr,
+    .data-table td {
+        display: block;
+        /* Transforma em blocos verticais */
+        width: 100%;
+        text-align: left;
+    }
+
+    .data-table tr {
+        margin-bottom: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        background-color: var(--branco);
+        padding: 0.5rem 0;
+        /* Espaçamento interno */
+    }
+
+    .data-table tr:hover {
+        background-color: var(--cinza-claro);
+    }
+
+    .data-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border: none;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .data-table td::before {
+        /* Exibe o nome da coluna no mobile */
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 50%;
+        padding-left: 1rem;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+        color: var(--azul-escuro);
+    }
+
+    /* Ocultar botões do carrossel em telas muito pequenas (onde a rolagem manual é mais comum) */
+    .carousel-nav {
+        display: none;
+    }
+
+    .carousel-slide {
+        flex: 0 0 100%;
+        /* Ocupa 100% da largura da tela */
+        margin-right: 0;
+        scroll-snap-align: center;
+    }
+
+    .carousel-container {
+        padding: 0 0.5rem 1rem 0.5rem;
+        /* Ajusta padding para rolagem centralizada */
+    }
+
+    .carousel-container-wrapper {
+        padding: 0;
+    }
+}

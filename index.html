@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Novembro Azul - Conscientização sobre o Câncer de Próstata</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link src="style.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Asap:ital,wght@0,100..900;1,100..900&family=Inconsolata:wght@200..900&family=Maven+Pro:wght@400..900&family=Momo+Trust+Display&family=Poppins:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Asap:ital,wght@0,100..900;1,100..900&family=Inconsolata:wght@200..900&family=Maven+Pro:wght@400..900&family=Momo+Trust+Display&family=Poppins:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header role="banner">
+      <div class="logo-container">
+        <div class="logo">
+          <img
+            src="./assets/laço-novembro.png"
+            alt="Laço azul, símbolo mundial de conscientização e combate ao câncer de próstata."
+            aria-hidden="false"
+          />
+        </div>
+        <div
+          id="textos-logo"
+          aria-label="Título principal da campanha Novembro Azul"
+        >
+          <h1>Novembro Azul</h1>
+          <p class="subtitle">Mês Mundial de Combate ao Câncer de Próstata</p>
+        </div>
+      </div>
+    </header>
+
+    <nav role="navigation" aria-label="Menu principal do site">
+      <div class="nav-container">
+        <div
+          class="hamburger"
+          id="hamburger"
+          role="button"
+          aria-controls="navLinks"
+          aria-expanded="false"
+          aria-label="Abrir e fechar menu de navegação do site"
+          tabindex="0"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </div>
+        <div class="nav-links" id="navLinks" role="menu" tabindex="-1">
+          <a
+            href="#sobre"
+            class="nav-link"
+            role="menuitem"
+            aria-label="Ir para a seção Sobre o Novembro Azul"
+            >Sobre</a
+          >
+          <a
+            href="#dados"
+            class="nav-link"
+            role="menuitem"
+            aria-label="Ir para a seção de Dados Estatísticos de Saúde de Juiz de Fora"
+            >Dados de Saúde</a
+          >
+          <a
+            href="#prevencao"
+            class="nav-link"
+            role="menuitem"
+            aria-label="Ir para a seção de Prevenção e Fatores de Risco"
+            >Prevenção</a
+          >
+          <a
+            href="#diagnostico"
+            class="nav-link"
+            role="menuitem"
+            aria-label="Ir para a seção de Diagnóstico e Tratamento"
+            >Diagnóstico</a
+          >
+          <a
+            href="#informacoes-adicionais"
+            class="nav-link"
+            role="menuitem"
+            aria-label="Ir para a seção de Informações Adicionais"
+            >Informações</a
+          >
+          <a
+            href="#privacidade"
+            class="nav-link"
+            role="menuitem"
+            aria-label="Ir para a seção de Privacidade e LGPD"
+            >Privacidade</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section id="sobre" aria-labelledby="sobre-titulo">
+        <h2 class="section-title" id="sobre-titulo">Sobre o Novembro Azul</h2>
+        <div class="card">
+          <p>
+            Novembro Azul é um movimento internacional que acontece durante o
+            mês de novembro para reforçar a importância da prevenção e do
+            diagnóstico precoce do câncer de próstata.
+          </p>
+          <p>
+            A doença é o tipo de câncer mais comum entre os homens no Brasil
+            (depois do câncer de pele não-melanoma). A campanha busca quebrar o
+            preconceito masculino de ir ao médico e incentivar a realização dos
+            exames preventivos.
+          </p>
+
+          <div class="grid-2" style="margin-top: 2rem">
+            <div class="stat-card">
+              <div class="stat-number" role="presentation">71.730</div>
+              <div class="stat-label">
+                Novos casos estimados por ano no Brasil (2023-2025)
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" role="presentation">1º</div>
+              <div class="stat-label">
+                Posição entre os tipos de câncer mais comuns em homens
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dados" aria-labelledby="dados-titulo">
+        <h2 class="section-title" id="dados-titulo">
+          Dados de Procedimentos - Juiz de Fora/MG
+        </h2>
+        <div class="card">
+          <p>
+            Os dados abaixo, extraídos do Tabnet (SIA/SUS), mostram o volume
+            mensal de procedimentos realizados em Juiz de Fora/MG (Jan-Ago 2025,
+            dados simulados). Eles ilustram a jornada do paciente desde a
+            consulta inicial até a confirmação diagnóstica.
+          </p>
+
+          <div
+            class="series-selector"
+            id="seriesSelector"
+            style="justify-content: center; margin-bottom: 1.5rem"
+            role="group"
+            aria-label="Filtro para selecionar séries de dados do gráfico"
+          ></div>
+          <div class="chart-container">
+            <canvas
+              id="mainChart"
+              role="img"
+              aria-label="Gráfico de dados de saúde. Barras para consultas e exames de PSA, linha para biópsias. Exibe a contagem mensal dos procedimentos Biópsias de Próstata, Exames de PSA e Consultas Especializadas em Juiz de Fora, de Janeiro a Agosto de 2025."
+            ></canvas>
+          </div>
+          <div
+            class="insight-box"
+            role="complementary"
+            aria-labelledby="insight-title"
+          >
+            <div class="insight-title" id="insight-title">
+              Análise do Funil Diagnóstico
+            </div>
+            <p id="insight-text">
+              Os dados revelam um fluxo de cuidado lógico e eficiente. O grande
+              volume de <strong>consultas especializadas</strong> representa a
+              porta de entrada para a avaliação da saúde. Deste total, uma parte
+              avança para o rastreamento com <strong>exames de PSA</strong>.
+              Finalmente, apenas uma pequena fração com alta suspeita realiza a
+              <strong>biópsia</strong> para confirmação. Isso demonstra que o
+              sistema de saúde funciona como um filtro, focando os procedimentos
+              mais complexos apenas nos casos realmente necessários.
+            </p>
+          </div>
+          <h3 class="table-title" id="tableTitle">
+            Tabela de Dados Detalhados por Mês
+          </h3>
+          <div class="table-container">
+            <table
+              class="data-table"
+              id="dataTable"
+              aria-describedby="tableTitle"
+            ></table>
+          </div>
+        </div>
+      </section>
+
+      <section id="prevencao" aria-labelledby="prevencao-titulo">
+        <h2 class="section-title" id="prevencao-titulo">
+          Prevenção e Fatores de Risco
+        </h2>
+        <div class="card">
+          <p>
+            Adotar um estilo de vida saudável e realizar exames de rotina são os
+            melhores aliados na prevenção do câncer de próstata e de outras
+            doenças.
+          </p>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true"><i>🩺</i></div>
+              <div>
+                <h3>Consulta de Rotina</h3>
+                <p>
+                  Homens a partir dos 50 anos devem procurar um urologista para
+                  avaliação anual, ou a partir dos 45 anos em casos de histórico
+                  familiar.
+                </p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true"><i>👆</i></div>
+              <div>
+                <h3>Exame de Toque Retal</h3>
+                <p>
+                  Permite ao médico avaliar o tamanho, a forma e a textura da
+                  próstata, identificando possíveis nódulos ou alterações.
+                </p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true"><i>🩸</i></div>
+              <div>
+                <h3>Exame de PSA</h3>
+                <p>
+                  Um exame de sangue que mede a quantidade do Antígeno
+                  Prostático Específico. Níveis altos podem indicar problemas na
+                  próstata.
+                </p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true"><i>🥗</i></div>
+              <div>
+                <h3>Hábitos Saudáveis</h3>
+                <p>
+                  Uma dieta rica em frutas, verduras e grãos, e pobre em
+                  gordura, além da prática de exercícios, ajuda a diminuir o
+                  risco.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-box" style="margin-top: 2rem">
+            <div class="insight-title">Principais Fatores de Risco</div>
+            <p>
+              Os fatores mais importantes são: <strong>idade</strong> (risco
+              aumenta significativamente após os 50 anos),
+              <strong>história familiar</strong> (pai ou irmão com a doença
+              antes dos 60 anos) e <strong>raça/etnia</strong> (maior incidência
+              em homens negros).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="diagnostico" aria-labelledby="diagnostico-titulo">
+        <h2 class="section-title" id="diagnostico-titulo">
+          Diagnóstico e Tratamento
+        </h2>
+        <div class="card">
+          <p>
+            Se os exames de rastreamento (Toque e PSA) apresentarem alterações,
+            o médico poderá solicitar outros exames para confirmar o
+            diagnóstico, sendo a biópsia o principal deles.
+          </p>
+
+          <h3 style="margin-top: 1.5rem; color: var(--azul-escuro)">
+            O Caminho do Diagnóstico
+          </h3>
+
+          <div class="step-process">
+            <div class="process-item">
+              <div class="process-icon" aria-hidden="true">1. 🩸</div>
+              <div class="process-text">
+                <h4>PSA e Toque Retal</h4>
+                <p>
+                  Avaliação inicial para identificar níveis alterados de PSA e
+                  possíveis nódulos na próstata.
+                </p>
+              </div>
+            </div>
+
+            <div class="process-item">
+              <div class="process-icon" aria-hidden="true">2. 🔬</div>
+              <div class="process-text">
+                <h4>Biópsia (Exame Padrão-Ouro)</h4>
+                <p>
+                  Único exame capaz de confirmar a presença de células
+                  cancerosas. O material é analisado em laboratório.
+                </p>
+              </div>
+            </div>
+
+            <div class="process-item">
+              <div class="process-icon" aria-hidden="true">3. 📊</div>
+              <div class="process-text">
+                <h4>Pontuação de Gleason</h4>
+                <p>
+                  Mede a agressividade do tumor (Escala de 6 a 10), crucial para
+                  determinar o prognóstico e o tratamento.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 2.5rem; color: var(--azul-escuro)">
+            Opções de Tratamento
+          </h3>
+
+          <div class="treatment-grid">
+            <div class="treatment-option">
+              <div class="option-icon" aria-hidden="true">🩺</div>
+              <h4>Vigilância Ativa</h4>
+              <p>
+                Monitoramento cuidadoso (PSA e Biópsias periódicas) para
+                cânceres de **baixa agressividade** (Gleason 6). Evita
+                tratamentos desnecessários.
+              </p>
+            </div>
+            <div class="treatment-option">
+              <div class="option-icon" aria-hidden="true">🔪</div>
+              <h4>Cirurgia (Prostatectomia)</h4>
+              <p>
+                Remoção total da glândula. Indicada para tumores localizados de
+                **agressividade intermediária ou alta**.
+              </p>
+            </div>
+            <div class="treatment-option">
+              <div class="option-icon" aria-hidden="true">⚛️</div>
+              <h4>Radioterapia</h4>
+              <p>
+                Uso de radiação para destruir as células cancerosas. Pode ser
+                externa ou por implante de sementes (braquiterapia).
+              </p>
+            </div>
+          </div>
+
+          <div class="insight-box" style="margin-top: 2rem">
+            <div class="insight-title">
+              Importante: O que é a Pontuação de Gleason?
+            </div>
+            <p>
+              A escala de Gleason classifica o tumor de 6 (menos agressivo) a 10
+              (mais agressivo). **Seu resultado define se o tratamento será
+              Vigilância Ativa, Cirurgia ou Radioterapia.** Não hesite em
+              discutir sua pontuação e opções com seu urologista.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="informacoes-adicionais" aria-labelledby="adicionais-titulo">
+        <h2 class="section-title" id="adicionais-titulo">
+          Informações Adicionais e Dicas de Saúde
+        </h2>
+
+        <div class="card">
+          <h3>Saúde Integral do Homem</h3>
+          <p>
+            O Novembro Azul vai além do câncer de próstata. É um lembrete para
+            que o homem cuide da sua saúde integralmente e busque o
+            acompanhamento médico de rotina. Role para o lado para ver mais
+            dicas!
+          </p>
+
+          <div class="carousel-container-wrapper">
+            <button
+              class="carousel-nav prev"
+              onclick="scrollCarousel(-1)"
+              aria-label="Slide anterior"
+            >
+              &#10094;
+            </button>
+
+            <div class="carousel-container" id="infoCarousel">
+              <div class="carousel-slide">
+                <div class="slide-header">
+                  <span class="slide-icon">&#x1F6B1;</span>
+                  <h4>Sinais e Sintomas Comuns</h4>
+                </div>
+                <ul class="slide-content-list">
+                  <li>Dificuldade ou demora para urinar</li>
+                  <li>Diminuição da força do jato de urina</li>
+                  <li>Necessidade de urinar mais vezes (dia ou noite)</li>
+                  <li>Presença de sangue na urina ou sêmen (fase avançada)</li>
+                  <li>Dor óssea (fase avançada)</li>
+                </ul>
+              </div>
+
+              <div class="carousel-slide">
+                <div class="slide-header">
+                  <span class="slide-icon">&#x1F46A;</span>
+                  <h4>Fatores de Risco</h4>
+                </div>
+                <ul class="slide-content-list">
+                  <li>
+                    <strong>Idade:</strong> O risco aumenta a partir dos 55
+                    anos.
+                  </li>
+                  <li>
+                    <strong>Histórico Familiar:</strong> Pai, irmão ou tio com a
+                    doença.
+                  </li>
+                  <li>
+                    <strong>Etnia:</strong> Homens negros possuem maior
+                    incidência.
+                  </li>
+                  <li>
+                    <strong>Obesidade:</strong> Considerado um fator de risco.
+                  </li>
+                  <li>
+                    Acompanhamento médico deve começar aos 45 anos para quem tem
+                    histórico familiar.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="carousel-slide">
+                <div class="slide-header">
+                  <span class="slide-icon">&#x1F4AA;</span>
+                  <h4>Outros Cuidados Essenciais</h4>
+                </div>
+                <ul class="slide-content-list">
+                  <li>Verificação da pressão arterial</li>
+                  <li>Dosagem de glicemia e colesterol</li>
+                  <li>Hemograma completo e testes de urina</li>
+                  <li>Atualização da carteira vacinal</li>
+                  <li>Cálculo do IMC e do perímetro abdominal</li>
+                </ul>
+              </div>
+
+              <div class="carousel-slide">
+                <div class="slide-header">
+                  <span class="slide-icon">&#x1F4C8;</span>
+                  <h4>Impacto e Estatísticas</h4>
+                </div>
+                <ul class="slide-content-list">
+                  <li>
+                    Cerca de 42 homens morrem por dia no Brasil devido ao câncer
+                    de próstata.
+                  </li>
+                  <li>
+                    É a segunda maior causa de morte por câncer em homens no
+                    país.
+                  </li>
+                  <li>Estimativa de 68.220 novos casos por ano (2023).</li>
+                  <li>
+                    Muitos homens são diagnosticados em estágios avançados por
+                    preconceito com o exame.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <button
+              class="carousel-nav next"
+              onclick="scrollCarousel(1)"
+              aria-label="Próximo slide"
+            >
+              &#10095;
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="privacidade" aria-labelledby="privacidade-titulo">
+        <h2 class="section-title" id="privacidade-titulo">
+          Privacidade e LGPD
+        </h2>
+        <div class="card">
+          <div class="lgpd-header">
+            Compromisso com a Lei Geral de Proteção de Dados (LGPD)
+          </div>
+          <p>
+            Esta página foi desenvolvida para fins de conscientização e educação
+            em saúde. <strong>Não coletamos dados pessoais</strong> de forma
+            automática, exceto aqueles fornecidos voluntariamente no formulário
+            de agendamento (acessível pelo link externo).
+          </p>
+
+          <p>
+            O formulário de agendamento (na página
+            <a href="./cadastro.html" target="_blank">cadastro.html</a>)
+            solicita dados estritamente necessários para a triagem e contato,
+            sob o princípio do consentimento e da minimização de dados.
+          </p>
+          <div class="lgpd-notice">
+            <p>
+              Os dados estatísticos e o gráfico são públicos, provenientes de
+              fontes públicas oficiais (DATASUS).
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer role="contentinfo">
+      <div class="footer-content">
+        <p>Novembro Azul - Combate ao Câncer de Próstata</p>
+        <div class="footer-links">
+          <a
+            href="https://www.inca.gov.br"
+            class="footer-link"
+            target="_blank"
+            aria-label="Acessar o site do Instituto Nacional do Câncer (INCA), abre em nova aba"
+            >INCA</a
+          >
+          <a
+            href="https://www.portaldaurologia.org.br"
+            class="footer-link"
+            target="_blank"
+            aria-label="Acessar o site da Sociedade Brasileira de Urologia (SBU), abre em nova aba"
+            >Sociedade Brasileira de Urologia</a
+          >
+          <a
+            href="https://datasus.saude.gov.br"
+            class="footer-link"
+            target="_blank"
+            aria-label="Acessar o site do Departamento de Informática do SUS (DATASUS), abre em nova aba"
+            >DATASUS</a
+          >
+        </div>
+        <div class="copyright">
+          &copy; 2025 - Desenvolvido para Fins Educacionais.<br />
+          <strong
+            >Conforme a
+            <abbr title="Lei Geral de Proteção de Dados">LGPD</abbr>.</strong
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
